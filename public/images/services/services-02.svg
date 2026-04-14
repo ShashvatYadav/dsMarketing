@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Services Sample 02</title>
+  <desc id="desc">Sample ongoing coffee support placeholder image.</desc>
+  <defs>
+    <linearGradient id="srvbg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172554" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#srvbg2)" />
+  <rect x="230" y="210" width="740" height="430" rx="24" fill="#eef2ff" />
+  <circle cx="430" cy="430" r="130" fill="#4f46e5" />
+  <rect x="600" y="300" width="290" height="75" rx="10" fill="#a5b4fc" />
+  <rect x="600" y="405" width="290" height="75" rx="10" fill="#a5b4fc" />
+  <rect x="600" y="510" width="290" height="75" rx="10" fill="#a5b4fc" />
+  <text x="90" y="120" fill="#ffffff" font-size="64" font-family="Arial, sans-serif" font-weight="700">Services</text>
+  <text x="90" y="188" fill="#c7d2fe" font-size="40" font-family="Arial, sans-serif">Sample Image 02</text>
+</svg>

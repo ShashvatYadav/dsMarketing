@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Repair Sample 01</title>
+  <desc id="desc">Sample coffee machine repair placeholder image.</desc>
+  <defs>
+    <linearGradient id="repbg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0f766e" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#repbg1)" />
+  <rect x="260" y="230" width="680" height="380" rx="24" fill="#e2e8f0" />
+  <rect x="320" y="310" width="280" height="220" rx="14" fill="#64748b" />
+  <path d="M725 315 L780 370 L740 410 L685 355 Z" fill="#0f172a" />
+  <circle cx="705" cy="455" r="54" fill="#1e293b" />
+  <rect x="690" y="435" width="30" height="90" rx="8" fill="#f1f5f9" />
+  <text x="85" y="120" fill="#ffffff" font-size="64" font-family="Arial, sans-serif" font-weight="700">Repair</text>
+  <text x="85" y="188" fill="#ccfbf1" font-size="40" font-family="Arial, sans-serif">Sample Image 01</text>
+</svg>

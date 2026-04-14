@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Repair Sample 02</title>
+  <desc id="desc">Sample maintenance visit image placeholder.</desc>
+  <defs>
+    <linearGradient id="repbg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f2937" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#repbg2)" />
+  <rect x="230" y="220" width="720" height="400" rx="28" fill="#f8fafc" />
+  <rect x="310" y="300" width="250" height="240" rx="14" fill="#475569" />
+  <path d="M640 330 L790 480" stroke="#0f172a" stroke-width="34" stroke-linecap="round" />
+  <path d="M790 330 L640 480" stroke="#0f172a" stroke-width="34" stroke-linecap="round" />
+  <text x="90" y="120" fill="#ffffff" font-size="64" font-family="Arial, sans-serif" font-weight="700">Repair</text>
+  <text x="90" y="188" fill="#ccfbf1" font-size="40" font-family="Arial, sans-serif">Sample Image 02</text>
+</svg>

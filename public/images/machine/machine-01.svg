@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Coffee Machine Sample 01</title>
+  <desc id="desc">Sample commercial coffee machine image placeholder.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)" />
+  <rect x="270" y="210" width="660" height="420" rx="28" fill="#e5e7eb" opacity="0.95" />
+  <rect x="335" y="285" width="240" height="220" rx="16" fill="#94a3b8" />
+  <rect x="620" y="285" width="245" height="70" rx="12" fill="#334155" />
+  <rect x="620" y="380" width="245" height="70" rx="12" fill="#334155" />
+  <rect x="620" y="475" width="245" height="70" rx="12" fill="#334155" />
+  <circle cx="455" cy="560" r="30" fill="#0f172a" />
+  <text x="80" y="120" fill="#ffffff" font-size="64" font-family="Arial, sans-serif" font-weight="700">Machine</text>
+  <text x="80" y="188" fill="#cbd5e1" font-size="40" font-family="Arial, sans-serif">Sample Image 01</text>
+</svg>
