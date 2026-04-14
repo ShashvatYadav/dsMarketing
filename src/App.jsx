@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Coffee, MessageCircle, Settings, Wrench } from "lucide-react";
 
-const WHATSAPP_NUMBER = "919026543006";
+const WHATSAPP_NUMBER = "918010503240";
 
 const categoryImages = {
   Machine: ["/images/machine/machine-01.svg", "/images/machine/machine-02.svg"],
