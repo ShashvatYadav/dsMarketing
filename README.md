@@ -14,8 +14,8 @@ A beautiful, modern website for DS Marketing's coffee machine business built wit
 
 ## Contact Information
 
-- **WhatsApp**: +91 9026543006
-- **Email**: shashvtyadav945@gmail.com
+- **WhatsApp**: +91 9929299292
+- **Email**: dsmarketing@gmail.com
 
 ## Setup Instructions
 
