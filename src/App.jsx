@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, Coffee, MessageCircle, Settings, Wrench } from "lucide-react";
 
 const WHATSAPP_NUMBER = "918010503240";
 
 const categoryImages = {
-  Machine: ["/images/machine/machine-01.svg", "/images/machine/machine-02.svg"],
+  Machine: ["/images/machine/coffee_machine.png", "/images/machine/machine-01.svg", "/images/machine/machine-02.svg"],
   Repair: ["/images/repair/repair-01.svg", "/images/repair/repair-02.svg"],
   Powder: Array.from({ length: 16 }, (_, index) => `/images/powder/product-${String(index + 1).padStart(2, "0")}.jpg`),
-  Services: ["/images/services/services-01.svg", "/images/services/services-02.svg"]
+  Services: ["/images/services/coffee_service.png", "/images/services/services-01.svg", "/images/services/services-02.svg"]
 };
 
 const serviceCards = [
@@ -29,8 +29,9 @@ const serviceCards = [
 ];
 
 const catalog = [
-  { title: "Bean-to-Cup Machine", type: "Machine", src: categoryImages.Machine[0] },
-  { title: "Office Espresso Setup", type: "Machine", src: categoryImages.Machine[1] },
+  { title: "Premium Commercial Machine", type: "Machine", src: categoryImages.Machine[0] },
+  { title: "Bean-to-Cup Machine", type: "Machine", src: categoryImages.Machine[1] },
+  { title: "Office Espresso Setup", type: "Machine", src: categoryImages.Machine[2] },
   { title: "Repair Service Visit", type: "Repair", src: categoryImages.Repair[0] },
   { title: "Urgent Breakdown Repair", type: "Repair", src: categoryImages.Repair[1] },
   ...categoryImages.Powder.map((src, index) => ({
@@ -38,29 +39,32 @@ const catalog = [
     type: "Powder",
     src
   })),
-  { title: "Coffee Service Setup", type: "Services", src: categoryImages.Services[0] },
-  { title: "Office AMC Support", type: "Services", src: categoryImages.Services[1] }
+  { title: "Professional Maintenance", type: "Services", src: categoryImages.Services[0] },
+  { title: "Coffee Service Setup", type: "Services", src: categoryImages.Services[1] },
+  { title: "Office AMC Support", type: "Services", src: categoryImages.Services[2] }
 ];
 
 function sendToWhatsApp(intent, details = {}) {
-  const payload = {
-    brand: "dsmarketing coffee vendor",
-    intent,
-    page: window.location.pathname,
-    section: details.section || "",
-    action: details.action || "",
-    message: details.message || "",
-    formData: details.formData || "",
-    timestamp: new Date().toISOString()
+  const defaultMessages = {
+    "booking-machine":
+      "Hello! I am interested in booking a new coffee machine for our office. Could you please share the available models, features, and pricing details?",
+    "service-request":
+      "Hi there! We are looking for some maintenance and repair support for our coffee machine. How can we schedule a professional technician visit?",
+    "powder-order":
+      "Hello! We'd like to place an order for your premium coffee powder. Can you share the available pack sizes, rates, and delivery timeline?",
+    generic: "Hello! I would like to know more about your coffee machines, powders, and services."
   };
+  const messageLines = [defaultMessages[intent] || defaultMessages.generic];
 
-  const message = Object.entries(payload)
-    .filter(([, value]) => value)
-    .map(([key, value]) => `${key}: ${value}`)
-    .join("\n");
+  if (details.message) {
+    messageLines.push("", `I am specifically inquiring about: ${details.message}`);
+  }
+  if (details.formData) {
+    messageLines.push("", "Here are my details:", details.formData);
+  }
 
   window.open(
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello, I need help.\n\n${message}`)}`,
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageLines.join("\n"))}`,
     "_blank",
     "noopener,noreferrer"
   );
@@ -74,55 +78,14 @@ function App() {
     [activeFilter]
   );
 
-  useEffect(() => {
-    let locked = false;
-
-    const captureIntent = (intent, details) => {
-      if (locked) return;
-      locked = true;
-      sendToWhatsApp(intent, details);
-      setTimeout(() => {
-        locked = false;
-      }, 650);
-    };
-
-    const onClick = (event) => {
-      const target = event.target;
-      if (!(target instanceof HTMLElement)) return;
-      const actionable = target.closest("a, button, [role='button']");
-      if (!actionable || actionable.hasAttribute("data-skip-redirect")) return;
-
-      event.preventDefault();
-      captureIntent("click-action", {
-        section: actionable.closest("section")?.id || "unknown",
-        action: actionable.tagName.toLowerCase(),
-        message: actionable.textContent?.trim() || "interaction"
-      });
-    };
-
-    const onSubmit = (event) => {
-      const form = event.target;
-      if (!(form instanceof HTMLFormElement)) return;
-      event.preventDefault();
-      const formData = new FormData(form);
-      const compact = Array.from(formData.entries())
-        .map(([k, v]) => `${k}=${String(v).slice(0, 120)}`)
-        .join(", ");
-      captureIntent("form-submit", {
-        section: form.closest("section")?.id || "enquiry-form",
-        action: "submit",
-        message: form.getAttribute("aria-label") || "form submit",
-        formData: compact
-      });
-    };
-
-    document.addEventListener("click", onClick, true);
-    document.addEventListener("submit", onSubmit, true);
-    return () => {
-      document.removeEventListener("click", onClick, true);
-      document.removeEventListener("submit", onSubmit, true);
-    };
-  }, []);
+  const handleFormSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const compact = Array.from(formData.entries())
+      .map(([key, value]) => `- ${key.charAt(0).toUpperCase() + key.slice(1)}: ${String(value).slice(0, 120)}`)
+      .join("\n");
+    sendToWhatsApp("service-request", { message: "Website Enquiry Form Submission", formData: compact });
+  };
 
   return (
     <div className="site-shell">
@@ -137,7 +100,7 @@ function App() {
             <a href="#products">Products</a>
             <a href="#order">Order</a>
           </nav>
-          <button className="btn btn-primary">
+          <button className="btn btn-primary" type="button" onClick={() => sendToWhatsApp("generic")}>
             <MessageCircle size={18} />
             WhatsApp Now
           </button>
@@ -155,10 +118,12 @@ function App() {
                 for daily office consumption.
               </p>
               <div className="cta-row">
-                <button className="btn btn-primary">
+                <button className="btn btn-primary" type="button" onClick={() => sendToWhatsApp("booking-machine")}>
                   Order Coffee Machine <ArrowRight size={18} />
                 </button>
-                <button className="btn btn-secondary">Request Repair Visit</button>
+                <button className="btn btn-secondary" type="button" onClick={() => sendToWhatsApp("service-request")}>
+                  Request Repair Visit
+                </button>
               </div>
             </div>
             <article className="hero-card">
@@ -186,7 +151,9 @@ function App() {
                   <service.icon size={20} />
                   <h3>{service.title}</h3>
                   <p>{service.desc}</p>
-                  <button className="text-link">Enquire {service.title}</button>
+                  <button className="text-link" type="button" onClick={() => sendToWhatsApp("service-request", { message: service.title })}>
+                    Enquire {service.title}
+                  </button>
                 </article>
               ))}
             </div>
@@ -214,11 +181,22 @@ function App() {
             </div>
             <div className="gallery">
               {filteredCatalog.map((item) => (
-                <article className="gallery-item" key={item.src}>
+                <article className={`gallery-item ${item.type === "Powder" ? "is-powder" : ""}`} key={item.src}>
                   <img src={item.src} alt={item.title} width="1200" height="900" loading="lazy" decoding="async" />
                   <div className="gallery-meta">
                     <p>{item.type}</p>
                     <h3>{item.title}</h3>
+                    <button
+                      className="gallery-enquire"
+                      type="button"
+                      onClick={() =>
+                        sendToWhatsApp(item.type === "Powder" ? "powder-order" : item.type === "Machine" ? "booking-machine" : "service-request", {
+                          message: item.title
+                        })
+                      }
+                    >
+                      Enquire on WhatsApp
+                    </button>
                   </div>
                 </article>
               ))}
@@ -234,13 +212,21 @@ function App() {
                 Select your requirement: new machine order, repair support, coffee powder supply, or service contract.
               </p>
               <div className="contact-list">
-                <button className="contact-item">Order New Coffee Machine</button>
-                <button className="contact-item">Book Repair Technician</button>
-                <button className="contact-item">Coffee Powder Bulk Enquiry</button>
-                <button className="contact-item">AMC & Office Setup</button>
+                <button className="contact-item" type="button" onClick={() => sendToWhatsApp("booking-machine", { message: "Order New Coffee Machine" })}>
+                  Order New Coffee Machine
+                </button>
+                <button className="contact-item" type="button" onClick={() => sendToWhatsApp("service-request", { message: "Book Repair Technician" })}>
+                  Book Repair Technician
+                </button>
+                <button className="contact-item" type="button" onClick={() => sendToWhatsApp("powder-order", { message: "Coffee Powder Bulk Enquiry" })}>
+                  Coffee Powder Bulk Enquiry
+                </button>
+                <button className="contact-item" type="button" onClick={() => sendToWhatsApp("service-request", { message: "AMC & Office Setup" })}>
+                  AMC & Office Setup
+                </button>
               </div>
             </div>
-            <form className="lead-form" aria-label="Coffee machine enquiry form">
+            <form className="lead-form" aria-label="Coffee machine enquiry form" onSubmit={handleFormSubmit}>
               <label htmlFor="company">Company Name</label>
               <input id="company" name="company" type="text" required placeholder="Your company" />
               <label htmlFor="person">Contact Person</label>
@@ -262,7 +248,42 @@ function App() {
           </div>
         </section>
       </main>
-      <button className="floating-wa" aria-label="Instant WhatsApp enquiry">
+      <footer className="site-footer">
+        <div className="container footer-grid">
+          <div>
+            <p className="footer-brand">DS Marketing</p>
+            <p className="footer-copy">
+              Coffee machine booking, service support, and powder supply for offices across India.
+            </p>
+            <p className="footer-mail" style={{ marginTop: '1rem', fontWeight: 500, color: 'var(--color-primary, #d49053)' }}>
+              <a href="mailto:dsmarketing89@gmail.com" style={{ color: 'inherit', textDecoration: 'none' }}>dsmarketing89@gmail.com</a>
+            </p>
+          </div>
+          <div>
+            <p className="footer-heading">Quick Links</p>
+            <div className="footer-links">
+              <a href="#services">Services</a>
+              <a href="#products">Products</a>
+              <a href="#order">Order</a>
+            </div>
+          </div>
+          <div>
+            <p className="footer-heading">WhatsApp Help</p>
+            <div className="footer-cta">
+              <button type="button" onClick={() => sendToWhatsApp("booking-machine")}>
+                Book Machine
+              </button>
+              <button type="button" onClick={() => sendToWhatsApp("service-request")}>
+                Service Request
+              </button>
+              <button type="button" onClick={() => sendToWhatsApp("powder-order")}>
+                Order Powder
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <button className="floating-wa" aria-label="Instant WhatsApp enquiry" type="button" onClick={() => sendToWhatsApp("generic")}>
         <MessageCircle size={18} />
         Quick WhatsApp Enquiry
       </button>
